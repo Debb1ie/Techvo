@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TechVolunteers — Community Fundraiser</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple-50: #EEEDFE; --purple-100: #CECBF6; --purple-600: #534AB7; --purple-800: #3C3489;
+    --teal-50: #E1F5EE; --teal-800: #085041;
+    --amber-50: #FAEEDA; --amber-800: #633806;
+    --coral-50: #FAECE7; --coral-800: #712B13;
+    --pink-50: #FBEAF0; --pink-800: #72243E;
+    --gray-100: #D3D1C7; --gray-200: #B4B2A9; --gray-600: #5F5E5A;
+    --text-primary: #1a1a18; --text-secondary: #5F5E5A; --text-muted: #888780;
+    --bg: #f5f4f0; --surface: #ffffff; --surface-alt: #f1efea;
+    --border: rgba(0,0,0,0.12); --border-strong: rgba(0,0,0,0.22);
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+  }
+
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; min-height: 100vh; }
+
+  /* NAV */
+  nav { background: var(--surface); border-bottom: 0.5px solid var(--border); position: sticky; top: 0; z-index: 50; }
+  .nav-inner { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .nav-logo { font-size: 17px; font-weight: 600; color: var(--purple-600); letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--text-primary); }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a { font-size: 14px; color: var(--text-secondary); text-decoration: none; }
+  .nav-links a:hover { color: var(--purple-600); }
+  .nav-cta { background: var(--purple-600); color: #fff !important; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; text-decoration: none; }
+  .nav-cta:hover { opacity: 0.88; }
+
+  /* LAYOUT */
+  .page { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* HERO */
+  .hero { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 3.5rem 2rem; text-align: center; margin-bottom: 2rem; }
+  .badge { display: inline-block; background: var(--purple-50); color: var(--purple-800); font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 999px; margin-bottom: 1rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero h1 { font-size: 38px; font-weight: 700; color: var(--text-primary); line-height: 1.2; margin-bottom: 1rem; letter-spacing: -0.03em; }
+  .hero h1 em { color: var(--purple-600); font-style: normal; }
+  .hero p { font-size: 17px; color: var(--text-secondary); max-width: 540px; margin: 0 auto 2rem; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--purple-600); color: #fff; border: none; padding: 13px 30px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: opacity 0.15s; }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-outline { background: transparent; color: var(--purple-600); border: 1px solid var(--purple-600); padding: 12px 26px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.15s; }
+  .btn-outline:hover { background: var(--purple-50); }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem; }
+  .stat { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; text-align: center; }
+  .stat-num { font-size: 30px; font-weight: 700; color: var(--purple-600); }
+  .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+  /* PROGRESS */
+  .progress-section { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; }
+  .progress-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .progress-header span { font-size: 14px; color: var(--text-secondary); }
+  .progress-header strong { font-size: 15px; color: var(--purple-600); }
+  .progress-track { background: var(--surface-alt); border-radius: 999px; height: 10px; overflow: hidden; margin-bottom: 8px; border: 0.5px solid var(--border); }
+  .progress-fill { background: var(--purple-600); height: 100%; border-radius: 999px; transition: width 1s cubic-bezier(.4,0,.2,1); }
+  .progress-footer { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
+
+  /* SECTION HEADING */
+  .section-head { margin-bottom: 1.5rem; }
+  .section-eye { font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 6px; }
+  .section-head h2 { font-size: 22px; font-weight: 600; color: var(--text-primary); }
+
+  /* EVENT CARDS */
+  .events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 2.5rem; }
+  .event-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; }
+  .event-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .tag-purple { background: var(--purple-50); color: var(--purple-800); }
+  .tag-teal { background: var(--teal-50); color: var(--teal-800); }
+  .tag-amber { background: var(--amber-50); color: var(--amber-800); }
+  .tag-coral { background: var(--coral-50); color: var(--coral-800); }
+  .event-card h3 { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; line-height: 1.35; }
+  .event-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px; }
+  .event-footer { display: flex; align-items: center; justify-content: space-between; border-top: 0.5px solid var(--border); padding-top: 10px; }
+  .event-host { display: flex; align-items: center; gap: 7px; }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+  .av-p { background: var(--purple-50); color: var(--purple-800); }
+  .av-t { background: var(--teal-50); color: var(--teal-800); }
+  .av-a { background: var(--amber-50); color: var(--amber-800); }
+  .av-c { background: var(--coral-50); color: var(--coral-800); }
+  .av-pk { background: var(--pink-50); color: var(--pink-800); }
+  .host-name { font-size: 12px; color: var(--text-muted); }
+  .raised-pill { font-size: 11px; font-weight: 600; background: var(--purple-50); color: var(--purple-800); padding: 3px 9px; border-radius: 999px; }
+
+  /* TWO-COL LAYOUT */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem; align-items: start; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(3,1fr); } .hero h1 { font-size: 28px; } }
+
+  /* DONATE WIDGET */
+  .donate-box { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; }
+  .donate-box h2 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+  .donate-box > p { font-size: 14px; color: var(--text-secondary); margin-bottom: 1.25rem; line-height: 1.6; }
+  .amount-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  .amount-btn { background: var(--surface-alt); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 4px; font-size: 14px; font-weight: 600; color: var(--text-primary); cursor: pointer; text-align: center; transition: all 0.15s; }
+  .amount-btn:hover, .amount-btn.active { background: var(--purple-50); border-color: var(--purple-600); color: var(--purple-800); }
+  .field-row { margin-bottom: 12px; }
+  .field-row label { display: block; font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 5px; }
+  .field-row input, .field-row select { width: 100%; border: 0.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 13px; font-size: 14px; color: var(--text-primary); background: var(--surface); outline: none; transition: border-color 0.15s; }
+  .field-row input:focus, .field-row select:focus { border-color: var(--purple-600); box-shadow: 0 0 0 3px var(--purple-50); }
+  .donate-submit { width: 100%; background: var(--purple-600); color: #fff; border: none; padding: 13px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 4px; transition: opacity 0.15s; }
+  .donate-submit:hover { opacity: 0.88; }
+  .secure-note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+
+  /* FULL DONATION FORM */
+  .form-box { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; }
+  .form-box h2 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+  .form-box > p { font-size: 14px; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-full { margin-bottom: 12px; }
+  .form-full label, .form-row label { display: block; font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 5px; }
+  .form-full input, .form-full select, .form-full textarea,
+  .form-row input, .form-row select { width: 100%; border: 0.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 13px; font-size: 14px; color: var(--text-primary); background: var(--surface); outline: none; transition: border-color 0.15s; font-family: inherit; }
+  .form-full textarea { resize: vertical; min-height: 80px; }
+  .form-full input:focus, .form-full select:focus, .form-full textarea:focus,
+  .form-row input:focus, .form-row select:focus { border-color: var(--purple-600); box-shadow: 0 0 0 3px var(--purple-50); }
+  .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .checkbox-row input[type=checkbox] { margin-top: 2px; accent-color: var(--purple-600); width: 16px; height: 16px; flex-shrink: 0; }
+  .checkbox-row label { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+  .form-submit { width: 100%; background: var(--purple-600); color: #fff; border: none; padding: 14px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: opacity 0.15s; }
+  .form-submit:hover { opacity: 0.88; }
+
+  /* SUCCESS STATE */
+  .success-box { display: none; background: var(--teal-50); border: 0.5px solid #9FE1CB; border-radius: var(--radius-lg); padding: 2rem; text-align: center; }
+  .success-icon { font-size: 36px; margin-bottom: 12px; }
+  .success-box h3 { font-size: 20px; font-weight: 600; color: var(--teal-800); margin-bottom: 8px; }
+  .success-box p { font-size: 14px; color: #0F6E56; line-height: 1.6; }
+
+  /* VOLUNTEERS */
+  .vol-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 2.5rem; }
+  .vol-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; text-align: center; }
+  .vol-avatar { width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; }
+  .vol-card h4 { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+  .vol-card span { font-size: 12px; color: var(--text-muted); }
+  .vol-events { font-size: 12px; font-weight: 600; color: var(--purple-600); margin-top: 8px; background: var(--purple-50); padding: 3px 10px; border-radius: 999px; display: inline-block; }
+
+  /* FOOTER */
+  footer { border-top: 0.5px solid var(--border); padding: 2rem 1.5rem; text-align: center; background: var(--surface); }
+  footer p { font-size: 13px; color: var(--text-muted); }
+  footer strong { color: var(--purple-600); }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(60px); background: #222; color: #fff; padding: 11px 24px; border-radius: 999px; font-size: 14px; font-weight: 500; opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 999; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Tech<span>Volunteers</span></div>
+    <div class="nav-links">
+      <a href="#events">Events</a>
+      <a href="#team">Team</a>
+      <a href="#donate-form" class="nav-cta">Donate</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">Community Fundraiser</div>
+    <h1>Built by volunteers.<br><em>Powered by hype.</em></h1>
+    <p>These folks don't get paid — they just love getting people excited about tech. Help fund their events, workshops, and meetups so the community keeps growing.</p>
+    <div class="hero-btns">
+      <a href="#donate-form" class="btn-primary">Donate now</a>
+      <a href="#events" class="btn-outline">See upcoming events</a>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-num" id="total-raised">₱0</div><div class="stat-label">raised this season</div></div>
+    <div class="stat"><div class="stat-num">24</div><div class="stat-label">events organized</div></div>
+    <div class="stat"><div class="stat-num">1,200+</div><div class="stat-label">people reached</div></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <span>Season fundraising goal</span>
+      <strong id="pct-text">0% funded — ₱150,000 goal</strong>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    <div class="progress-footer"><span id="raised-label">₱0 raised</span><span>₱150,000</span></div>
+  </div>
+
+  <!-- EVENTS -->
+  <div id="events">
+    <div class="section-head">
+      <div class="section-eye">Upcoming events</div>
+      <h2>Your donation funds these</h2>
+    </div>
+    <div class="events-grid">
+      <div class="event-card">
+        <span class="event-tag tag-purple">Web Dev</span>
+        <h3>Next.js Workshop for Beginners</h3>
+        <p>Hands-on session covering app router, server components, and live deployment.</p>
+        <div class="event-footer">
+          <div class="event-host"><div class="avatar av-p">JR</div><span class="host-name">James Reyes</span></div>
+          <span class="raised-pill">₱12,400</span>
+        </div>
+      </div>
+      <div class="event-card">
+        <span class="event-tag tag-teal">AI / ML</span>
+        <h3>Intro to LLMs: Build Your First Chatbot</h3>
+        <p>From prompts to APIs — no ML background needed. Just bring curiosity.</p>
+        <div class="event-footer">
+          <div class="event-host"><div class="avatar av-t">MC</div><span class="host-name">Maria Cruz</span></div>
+          <span class="raised-pill">₱8,900</span>
+        </div>
+      </div>
+      <div class="event-card">
+        <span class="event-tag tag-amber">Open Source</span>
+        <h3>Hacktoberfest Kickoff Manila</h3>
+        <p>First PR party — find projects, make contributions, win stickers and glory.</p>
+        <div class="event-footer">
+          <div class="event-host"><div class="avatar av-a">DL</div><span class="host-name">Diego Lim</span></div>
+          <span class="raised-pill">₱5,200</span>
+        </div>
+      </div>
+      <div class="event-card">
+        <span class="event-tag tag-coral">Career</span>
+        <h3>Getting Hired Without a CS Degree</h3>
+        <p>Real stories and advice from devs who took non-traditional paths.</p>
+        <div class="event-footer">
+          <div class="event-host"><div class="avatar av-c">AS</div><span class="host-name">Ana Santos</span></div>
+          <span class="raised-pill">₱3,800</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DONATE SECTION (quick widget + full form) -->
+  <div class="two-col" id="donate-form">
+
+    <!-- QUICK DONATE -->
+    <div class="donate-box">
+      <h2>Quick donate</h2>
+      <p>Pick an amount and you're done. 100% goes directly to events — no admin fees.</p>
+      <div class="amount-grid" id="quick-amounts">
+        <div class="amount-btn active" onclick="pickAmt(this,'200')">₱200</div>
+        <div class="amount-btn" onclick="pickAmt(this,'500')">₱500</div>
+        <div class="amount-btn" onclick="pickAmt(this,'1000')">₱1,000</div>
+        <div class="amount-btn" onclick="pickAmt(this,'2500')">₱2,500</div>
+      </div>
+      <div class="field-row">
+        <label>Custom amount (₱)</label>
+        <input type="number" id="quick-custom" placeholder="e.g. 750" min="1" oninput="clearQuickSel()" />
+      </div>
+      <div class="field-row">
+        <label>Support a specific event</label>
+        <select id="quick-event">
+          <option value="">— Any event —</option>
+          <option>Next.js Workshop for Beginners</option>
+          <option>Intro to LLMs: Build Your First Chatbot</option>
+          <option>Hacktoberfest Kickoff Manila</option>
+          <option>Getting Hired Without a CS Degree</option>
+        </select>
+      </div>
+      <button class="donate-submit" onclick="quickDonate()">Donate now</button>
+      <p class="secure-note">🔒 Secure · No hidden fees · All events · Philippines</p>
+    </div>
+
+    <!-- FULL FORM -->
+    <div>
+      <div id="full-form-wrap">
+        <div class="form-box">
+          <h2>Donate with details</h2>
+          <p>Fill in your info and we'll send a receipt and event updates your way.</p>
+
+          <div class="form-row">
+            <div>
+              <label>First name *</label>
+              <input type="text" id="f-fname" placeholder="Juan" />
+            </div>
+            <div>
+              <label>Last name *</label>
+              <input type="text" id="f-lname" placeholder="dela Cruz" />
+            </div>
+          </div>
+
+          <div class="form-full">
+            <label>Email address *</label>
+            <input type="email" id="f-email" placeholder="juan@example.com" />
+          </div>
+
+          <div class="form-full">
+            <label>Phone number (optional)</label>
+            <input type="tel" id="f-phone" placeholder="+63 9xx xxx xxxx" />
+          </div>
+
+          <div class="form-full">
+            <label>Donation amount (₱) *</label>
+            <input type="number" id="f-amount" placeholder="Enter amount" min="1" />
+          </div>
+
+          <div class="form-full">
+            <label>Allocate to event (optional)</label>
+            <select id="f-event">
+              <option value="">— General fund —</option>
+              <option>Next.js Workshop for Beginners</option>
+              <option>Intro to LLMs: Build Your First Chatbot</option>
+              <option>Hacktoberfest Kickoff Manila</option>
+              <option>Getting Hired Without a CS Degree</option>
+            </select>
+          </div>
+
+          <div class="form-full">
+            <label>Payment method *</label>
+            <select id="f-payment">
+              <option value="">— Select —</option>
+              <option>GCash</option>
+              <option>Maya</option>
+              <option>Bank Transfer (BDO / BPI)</option>
+              <option>Credit / Debit Card</option>
+              <option>PayPal</option>
+            </select>
+          </div>
+
+          <div class="form-full">
+            <label>Message to the volunteers (optional)</label>
+            <textarea id="f-message" placeholder="Share some encouragement or a shoutout..."></textarea>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="f-anon" />
+            <label for="f-anon">Donate anonymously — your name won't be publicly listed</label>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="f-updates" checked />
+            <label for="f-updates">Send me event updates and community news via email</label>
+          </div>
+
+          <button class="form-submit" onclick="submitForm()">Submit donation</button>
+        </div>
+      </div>
+
+      <div class="success-box" id="success-box">
+        <div class="success-icon">🎉</div>
+        <h3 id="success-title">Thank you!</h3>
+        <p id="success-msg">Your donation is on its way. We'll send a receipt to your email and keep you updated on the events you're helping make happen.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- VOLUNTEERS -->
+  <div id="team">
+    <div class="section-head">
+      <div class="section-eye">The team</div>
+      <h2>Meet our volunteers</h2>
+    </div>
+    <div class="vol-grid">
+      <div class="vol-card"><div class="vol-avatar av-p">JR</div><h4>James Reyes</h4><span>Full-stack dev</span><div class="vol-events">12 events</div></div>
+      <div class="vol-card"><div class="vol-avatar av-t">MC</div><h4>Maria Cruz</h4><span>AI researcher</span><div class="vol-events">8 events</div></div>
+      <div class="vol-card"><div class="vol-avatar av-a">DL</div><h4>Diego Lim</h4><span>Open source lead</span><div class="vol-events">6 events</div></div>
+      <div class="vol-card"><div class="vol-avatar av-c">AS</div><h4>Ana Santos</h4><span>Dev advocate</span><div class="vol-events">5 events</div></div>
+      <div class="vol-card"><div class="vol-avatar av-t">RB</div><h4>Rico Buenaventura</h4><span>Community lead</span><div class="vol-events">9 events</div></div>
+      <div class="vol-card"><div class="vol-avatar av-pk">KT</div><h4>Kat Torres</h4><span>UX engineer</span><div class="vol-events">4 events</div></div>
+    </div>
+  </div>
+
+</div><!-- .page -->
+
+<footer>
+  <p>Made with love for the <strong>Philippine Tech Community</strong> — by volunteers, for everyone.</p>
+  <p style="margin-top:6px;">Questions? Email us at <strong>hello@techvolunteers.ph</strong></p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let totalRaised = 0;
+  let selectedQuick = 200;
+
+  function pickAmt(el, val) {
+    document.querySelectorAll('#quick-amounts .amount-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedQuick = parseInt(val);
+    document.getElementById('quick-custom').value = '';
+  }
+
+  function clearQuickSel() {
+    document.querySelectorAll('#quick-amounts .amount-btn').forEach(b => b.classList.remove('active'));
+    selectedQuick = null;
+  }
+
+  function addToTotal(amt) {
+    totalRaised += amt;
+    const pct = Math.min(Math.round((totalRaised / 150000) * 100), 100);
+    document.getElementById('total-raised').textContent = '₱' + totalRaised.toLocaleString();
+    document.getElementById('raised-label').textContent = '₱' + totalRaised.toLocaleString() + ' raised';
+    document.getElementById('pct-text').textContent = pct + '% funded — ₱150,000 goal';
+    document.getElementById('prog').style.width = pct + '%';
+  }
+
+  function quickDonate() {
+    const custom = document.getElementById('quick-custom').value;
+    const amt = custom ? parseInt(custom) : selectedQuick;
+    if (!amt || amt < 1) { showToast('Please pick or enter an amount'); return; }
+    addToTotal(amt);
+    showToast('Thank you! ₱' + amt.toLocaleString() + ' donated');
+    document.getElementById('quick-custom').value = '';
+  }
+
+  function submitForm() {
+    const fname = document.getElementById('f-fname').value.trim();
+    const lname = document.getElementById('f-lname').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const amount = parseInt(document.getElementById('f-amount').value);
+    const payment = document.getElementById('f-payment').value;
+
+    if (!fname) { showToast('Please enter your first name'); return; }
+    if (!lname) { showToast('Please enter your last name'); return; }
+    if (!email || !email.includes('@')) { showToast('Please enter a valid email'); return; }
+    if (!amount || amount < 1) { showToast('Please enter a donation amount'); return; }
+    if (!payment) { showToast('Please select a payment method'); return; }
+
+    const anon = document.getElementById('f-anon').checked;
+    const event = document.getElementById('f-event').value || 'the general fund';
+    const displayName = anon ? 'Anonymous' : fname;
+
+    addToTotal(amount);
+
+    document.getElementById('full-form-wrap').style.display = 'none';
+    const box = document.getElementById('success-box');
+    box.style.display = 'block';
+    document.getElementById('success-title').textContent = 'Thank you, ' + displayName + '! 🎉';
+    document.getElementById('success-msg').textContent =
+      '₱' + amount.toLocaleString() + ' donated toward ' + event + '. A receipt will be sent to ' + email + '. You\'re helping make the community happen!';
+
+    showToast('Donation submitted! Check your email for a receipt.');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+</script>
+</body>
+</html>
